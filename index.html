@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salud Total - Clínica Médica</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles/styles.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="javascript:void(0)">
+                <span class="text-primary fw-bold">Salud</span><span class="text-secondary fw-bold">Total</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="javascript:void(0)" id="nav-home">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="javascript:void(0)" id="nav-doctors">Médicos</a>
+                    </li>
+                    <li class="nav-item d-none logged-in-element">
+                        <a class="nav-link" href="javascript:void(0)" id="nav-appointment">Solicitar Turno</a>
+                    </li>
+                    <li class="nav-item d-none logged-in-element">
+                        <a class="nav-link" href="javascript:void(0)" id="nav-my-appointments">Mis Turnos</a>
+                    </li>
+                    <li class="nav-item d-none logged-in-element">
+                        <a class="nav-link position-relative" href="javascript:void(0)" id="nav-notifications">
+                            Notificaciones
+                            <span
+                                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                0
+                                <span class="visually-hidden">notificaciones sin leer</span>
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <button class="btn btn-outline-primary me-2 logged-out-element" id="btn-login">Iniciar
+                        Sesión</button>
+                    <button class="btn btn-primary logged-out-element" id="btn-register">Registrarse</button>
+                    <button class="btn btn-outline-secondary d-none logged-in-element" id="btn-logout">Cerrar
+                        Sesión</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Toast Container -->
+    <div class="toast-container"></div>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow-1">
+        <!-- Home Page -->
+        <div id="home-page">
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <div class="container">
+                    <div class="hero-content">
+                        <h1 class="display-4 fw-bold mb-4">Salud Total</h1>
+                        <p class="lead mb-4">Brindamos atención médica de calidad para toda la familia. Con nuestro
+                            equipo de profesionales especializados, ofrecemos una atención personalizada y de
+                            excelencia.</p>
+                        <button class="btn btn-primary btn-lg logged-out-element" id="hero-cta">Comenzar Ahora</button>
+                        <button class="btn btn-success btn-lg d-none logged-in-element"
+                            id="hero-appointment-cta">Solicitar Turno</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Services Section -->
+            <section class="py-5">
+                <div class="container">
+                    <h2 class="section-title">Nuestros Servicios</h2>
+                    <div class="row">
+                        <div class="col-md-3 col-sm-6 mb-4">
+                            <div class="card h-100 text-center p-3">
+                                <div class="text-primary mb-3">
+                                    <i class="fas fa-user-md fa-3x"></i>
+                                </div>
+                                <h5 class="card-title">Clínica General</h5>
+                                <p class="card-text">Atención médica general para toda la familia.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6 mb-4">
+                            <div class="card h-100 text-center p-3">
+                                <div class="text-primary mb-3">
+                                    <i class="fas fa-baby fa-3x"></i>
+                                </div>
+                                <h5 class="card-title">Pediatría</h5>
+                                <p class="card-text">Cuidado especializado para niños y adolescentes.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6 mb-4">
+                            <div class="card h-100 text-center p-3">
+                                <div class="text-primary mb-3">
+                                    <i class="fas fa-heartbeat fa-3x"></i>
+                                </div>
+                                <h5 class="card-title">Cardiología</h5>
+                                <p class="card-text">Diagnóstico y tratamiento de enfermedades cardíacas.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6 mb-4">
+                            <div class="card h-100 text-center p-3">
+                                <div class="text-primary mb-3">
+                                    <i class="fas fa-female fa-3x"></i>
+                                </div>
+                                <h5 class="card-title">Ginecología</h5>
+                                <p class="card-text">Atención integral para la salud de la mujer.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Why Choose Us -->
+            <section class="py-5 bg-light">
+                <div class="container">
+                    <h2 class="section-title">¿Por qué elegirnos?</h2>
+                    <div class="row">
+                        <div class="col-md-4 mb-4">
+                            <div class="d-flex">
+                                <div class="me-3 text-primary">
+                                    <i class="fas fa-certificate fa-2x"></i>
+                                </div>
+                                <div>
+                                    <h5>Profesionales Certificados</h5>
+                                    <p>Nuestro equipo está formado por médicos altamente calificados con amplia
+                                        experiencia.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="d-flex">
+                                <div class="me-3 text-primary">
+                                    <i class="fas fa-clock fa-2x"></i>
+                                </div>
+                                <div>
+                                    <h5>Atención Inmediata</h5>
+                                    <p>Programamos citas rápidamente para atender tus necesidades de salud.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="d-flex">
+                                <div class="me-3 text-primary">
+                                    <i class="fas fa-clinic-medical fa-2x"></i>
+                                </div>
+                                <div>
+                                    <h5>Instalaciones Modernas</h5>
+                                    <p>Contamos con equipamiento de última generación para diagnósticos precisos.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Doctors Page -->
+        <div id="doctors-page">
+            <div class="container py-5">
+                <h2 class="section-title mb-4">Nuestros Médicos</h2>
+
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Buscar médico..." id="doctor-search">
+                            <button class="btn btn-outline-secondary" type="button">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="btn-group w-100">
+                            <button class="btn btn-outline-primary active" data-specialty="all">Todos</button>
+                            <button class="btn btn-outline-primary" data-specialty="clinica">Clínica</button>
+                            <button class="btn btn-outline-primary" data-specialty="pediatria">Pediatría</button>
+                            <button class="btn btn-outline-primary" data-specialty="cardiologia">Cardiología</button>
+                            <button class="btn btn-outline-primary" data-specialty="ginecologia">Ginecología</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row" id="doctors-container">
+                    <!-- Doctors will be loaded here -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card doctor-card">
+                            <img src="D:\UTN\Tercer Cuatrimestre\Metodologia de Sistemas l\Salud Total Proyecto\IMG\foto-doctor.webp"
+                                class="card-img-top" alt="Dra. María Rodríguez">
+                            <div class="card-body">
+                                <h5 class="card-title">Dra. María Rodríguez</h5>
+                                <span class="badge badge-specialty">Clínica General</span>
+                                <p class="card-text mt-2">Especialista en medicina familiar con más de 10 años de
+                                    experiencia.</p>
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="fas fa-phone-alt text-primary me-2"></i>
+                                    <span>+54 11 4567-8901</span>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-envelope text-primary me-2"></i>
+                                    <span>maria.rodriguez@saludtotal.com</span>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-white border-top-0">
+                                <button class="btn btn-primary w-100 logged-in-element d-none"
+                                    data-doctor-id="1">Solicitar Turno</button>
+                                <button class="btn btn-outline-primary w-100 logged-out-element" data-bs-toggle="modal"
+                                    data-bs-target="#loginModal">Iniciar Sesión para Solicitar Turno</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Appointment Page -->
+        <div id="appointment-page">
+            <div class="container py-5">
+                <h2 class="section-title">Solicitar Turno</h2>
+
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">Seleccionar Médico</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label for="specialty-filter" class="form-label">Filtrar por especialidad</label>
+                                    <select class="form-select" id="specialty-filter">
+                                        <option value="all">Todas las especialidades</option>
+                                        <option value="clinica">Clínica General</option>
+                                        <option value="pediatria">Pediatría</option>
+                                        <option value="cardiologia">Cardiología</option>
+                                        <option value="ginecologia">Ginecología</option>
+                                    </select>
+                                </div>
+
+                                <div id="doctors-list" class="list-group">
+                                    <a href="javascript:void(0)" class="list-group-item list-group-item-action"
+                                        data-doctor-id="1">
+                                        <div class="d-flex w-100 justify-content-between">
+                                            <h6 class="mb-1">Dra. María Rodríguez</h6>
+                                            <small class="text-primary">Clínica General</small>
+                                        </div>
+                                    </a>
+                                    <a href="javascript:void(0)" class="list-group-item list-group-item-action"
+                                        data-doctor-id="2">
+                                        <div class="d-flex w-100 justify-content-between">
+                                            <h6 class="mb-1">Dr. Carlos Gómez</h6>
+                                            <small class="text-primary">Pediatría</small>
+                                        </div>
+                                    </a>
+                                    <a href="javascript:void(0)" class="list-group-item list-group-item-action"
+                                        data-doctor-id="3">
+                                        <div class="d-flex w-100 justify-content-between">
+                                            <h6 class="mb-1">Dr. Javier Martínez</h6>
+                                            <small class="text-primary">Cardiología</small>
+                                        </div>
+                                    </a>
+                                    <a href="javascript:void(0)" class="list-group-item list-group-item-action"
+                                        data-doctor-id="4">
+                                        <div class="d-flex w-100 justify-content-between">
+                                            <h6 class="mb-1">Dra. Ana Fernández</h6>
+                                            <small class="text-primary">Ginecología</small>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">Seleccionar Fecha</h5>
+                            </div>
+                            <div class="card-body">
+                                <div id="appointment-calendar">
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <button class="btn btn-sm btn-outline-primary" id="prev-month"><i
+                                                class="fas fa-chevron-left"></i></button>
+                                        <h5 class="mb-0" id="current-month">Abril 2025</h5>
+                                        <button class="btn btn-sm btn-outline-primary" id="next-month"><i
+                                                class="fas fa-chevron-right"></i></button>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <div class="calendar-day-header">Lu</div>
+                                        <div class="calendar-day-header">Ma</div>
+                                        <div class="calendar-day-header">Mi</div>
+                                        <div class="calendar-day-header">Ju</div>
+                                        <div class="calendar-day-header">Vi</div>
+                                        <div class="calendar-day-header">Sa</div>
+                                        <div class="calendar-day-header">Do</div>
+                                    </div>
+
+                                    <div id="calendar-days" class="d-flex flex-wrap">
+                                        <!-- Calendar days will be generated dynamically -->
+                                        <div class="calendar-day unavailable">30</div>
+                                        <div class="calendar-day unavailable">31</div>
+                                        <div class="calendar-day">1</div>
+                                        <div class="calendar-day">2</div>
+                                        <div class="calendar-day">3</div>
+                                        <div class="calendar-day">4</div>
+                                        <div class="calendar-day">5</div>
+                                        <div class="calendar-day">6</div>
+                                        <div class="calendar-day">7</div>
+                                        <div class="calendar-day">8</div>
+                                        <div class="calendar-day">9</div>
+                                        <div class="calendar-day">10</div>
+                                        <div class="calendar-day">11</div>
+                                        <div class="calendar-day">12</div>
+                                        <div class="calendar-day">13</div>
+                                        <div class="calendar-day">14</div>
+                                        <div class="calendar-day">15</div>
+                                        <div class="calendar-day selected">16</div>
+                                        <div class="calendar-day">17</div>
+                                        <div class="calendar-day">18</div>
+                                        <div class="calendar-day">19</div>
+                                        <div class="calendar-day">20</div>
+                                        <div class="calendar-day">21</div>
+                                        <div class="calendar-day">22</div>
+                                        <div class="calendar-day">23</div>
+                                        <div class="calendar-day">24</div>
+                                        <div class="calendar-day">25</div>
+                                        <div class="calendar-day">26</div>
+                                        <div class="calendar-day">27</div>
+                                        <div class="calendar-day">28</div>
+                                        <div class="calendar-day">29</div>
+                                        <div class="calendar-day">30</div>
+                                        <div class="calendar-day unavailable">1</div>
+                                        <div class="calendar-day unavailable">2</div>
+                                        <div class="calendar-day unavailable">3</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">Horarios Disponibles</h5>
+                            </div>
+                            <div class="card-body">
+                                <p class="text-center mb-3" id="selected-date-display">16 de Abril, 2025</p>
+
+                                <div class="d-flex flex-wrap" id="time-slots-container">
+                                    <div class="time-slot available">08:00</div>
+                                    <div class="time-slot available">08:30</div>
+                                    <div class="time-slot unavailable">09:00</div>
+                                    <div class="time-slot unavailable">09:30</div>
+                                    <div class="time-slot available">10:00</div>
+                                    <div class="time-slot available">10:30</div>
+                                    <div class="time-slot available">11:00</div>
+                                    <div class="time-slot unavailable">11:30</div>
+                                    <div class="time-slot available">12:00</div>
+                                    <div class="time-slot available">12:30</div>
+                                    <div class="time-slot available">15:00</div>
+                                    <div class="time-slot available">15:30</div>
+                                    <div class="time-slot available">16:00</div>
+                                    <div class="time-slot unavailable">16:30</div>
+                                    <div class="time-slot available">17:00</div>
+                                    <div class="time-slot available">17:30</div>
+                                </div>
+
+                                <div class="d-flex justify-content-between mt-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="time-slot available me-1" style="width: 15px; height: 15px;"></div>
+                                        <small>Disponible</small>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                        <div class="time-slot unavailable me-1" style="width: 15px; height: 15px;">
+                                        </div>
+                                        <small>No disponible</small>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                        <div class="time-slot selected me-1" style="width: 15px; height: 15px;"></div>
+                                        <small>Seleccionado</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <button class="btn btn-primary w-100" id="btn-confirm-selection" disabled>
+                                    Confirmar Selección
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-3">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5>Resumen de Selección</h5>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="mb-3">
+                                            <label class="form-label">Médico</label>
+                                            <p class="form-control-static" id="summary-doctor">Seleccione un médico</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="mb-3">
+                                            <label class="form-label">Fecha</label>
+                                            <p class="form-control-static" id="summary-date">Seleccione una fecha</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="mb-3">
+                                            <label class="form-label">Hora</label>
+                                            <p class="form-control-static" id="summary-time">Seleccione un horario</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="appointment-reason" class="form-label">Motivo de la consulta</label>
+                                    <textarea class="form-control" id="appointment-reason" rows="3"
+                                        placeholder="Describa brevemente el motivo de su consulta..."></textarea>
+                                </div>
+                                <button class="btn btn-success w-100" id="btn-submit-appointment" disabled>
+                                    Solicitar Turno
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="loginContainer"></div>
+
+        <div class="modal fade" id="registerModal" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header bg-primary text-white">
+                        <h5 class="modal-title">Registro de Usuario</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="registerForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="registerName" class="form-label">Nombre Completo</label>
+                                    <input type="text" class="form-control" id="registerName" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="registerDNI" class="form-label">DNI</label>
+                                    <input type="text" class="form-control" id="registerDNI" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="registerPhone" class="form-label">Teléfono</label>
+                                    <input type="tel" class="form-control" id="registerPhone" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="registerEmail" class="form-label">Correo Electrónico</label>
+                                    <input type="email" class="form-control" id="registerEmail" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="registerAddress" class="form-label">Dirección</label>
+                                <input type="text" class="form-control" id="registerAddress" required>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="registerPassword" class="form-label">Contraseña</label>
+                                    <input type="password" class="form-control" id="registerPassword" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="registerConfirmPassword" class="form-label">Confirmar Contraseña</label>
+                                    <input type="password" class="form-control" id="registerConfirmPassword" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="selectRol" class="form-label">Indique su rol</label>
+                                    <select class="form-select" id="selectRol" required>
+                                        <option value="0" selected disabled>Seleccione un rol...</option>
+                                        <option value="1">Paciente</option>
+                                        <option value="2">Médico</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3" style="display:none;">
+                                     <label for="selectEspecialidad" class="form-label">Indique su especialidad</label>
+                                    <select class="form-select" id="selectEspecialidad">
+                                        <option value="0" selected disabled>Seleccione una especialidad...</option>
+                                        <option value="5">Clínica General</option>
+                                        <option value="6">Pediatría</option>
+                                        <option value="7">Cardiología</option>
+                                        <option value="8">Ginecología</option>
+                                    </select>
+                                </div>
+
+                            </div>
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="termsAgree" required>
+                                <label class="form-check-label" for="termsAgree">Acepto los términos y
+                                    condiciones</label>
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary">Registrarse</button>
+                            </div>
+                        </form>
+                        <div class="text-center mt-3">
+                            <p>¿Ya tienes una cuenta? <a href="javascript:void(0)" id="showLoginModal">Inicia Sesión</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Login Modal -->
+        <div class="modal fade" id="loginModal" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header bg-primary text-white">
+                        <h5 class="modal-title">Iniciar Sesión</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="loginForm">
+                            <div class="mb-3">
+                                <label for="loginEmail" class="form-label">Correo Electrónico</label>
+                                <input type="email" class="form-control" id="loginEmail" required autocomplete="off">
+                            </div>
+                            <div class="mb-3">
+                                <label for="loginPassword" class="form-label">Contraseña</label>
+                                <input type="password" class="form-control" id="loginPassword" required>
+                            </div>
+                            <!-- <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">Recordarme</label>
+                        </div> -->
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary">Iniciar Sesión</button>
+                            </div>
+                        </form>
+                        <div class="text-center mt-3">
+                            <p>¿No tienes una cuenta? <a href="javascript:void(0)" id="showRegisterModal">Regístrate</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+        <!-- My Appointments Page -->
+        <div id="my-appointments-page">
+            <div class="container py-5">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="section-title mb-0">Mis Turnos</h2>
+                    <button class="btn btn-outline-primary" id="refresh-appointments">
+                        <i class="fas fa-sync-alt"></i> Actualizar
+                    </button>
+                </div>
+
+                <ul class="nav nav-tabs mb-4" id="appointmentTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="pending-tab" data-bs-toggle="tab" data-bs-target="#pending"
+                            type="button" role="tab">
+                            Pendientes <span class="badge bg-warning text-dark">2</span>
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="confirmed-tab" data-bs-toggle="tab" data-bs-target="#confirmed"
+                            type="button" role="tab">
+                            Confirmados <span class="badge bg-success">1</span>
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="canceled-tab" data-bs-toggle="tab" data-bs-target="#canceled"
+                            type="button" role="tab">
+                            Cancelados <span class="badge bg-danger">0</span>
+                        </button>
+                    </li>
+                </ul>
+
+                <div class="tab-content" id="appointmentTabsContent">
+                    <!-- Pending Appointments -->
+                    <div class="tab-pane fade show active" id="pending" role="tabpanel">
+                        <div class="row" id="pending-appointments-container">
+                            <div class="col-md-6 mb-4">
+                                <div class="card">
+                                    <div class="card-header d-flex justify-content-between align-items-center">
+                                        <h5 class="mb-0">Turno #1001</h5>
+                                        <span class="badge bg-warning text-dark">Pendiente</span>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="d-flex mb-3">
+                                            <img src="https://cdn.pixabay.com/photo/2017/03/14/03/20/woman-2141808_1280.jpg"
+                                                alt="Doctor" class="rounded-circle me-3"
+                                                style="width: 50px; height: 50px; object-fit: cover;">
+                                            <div>
+                                                <h6>Dra. María Rodríguez</h6>
+                                                <p class="text-muted mb-0">Clínica General</p>
+                                            </div>
+                                        </div>
+                                        <div class="row mb-3">
+                                            <div class="col-6">
+                                                <div class="d-flex align-items-center">
+                                                    <i class="fas fa-calendar text-primary me-2"></i>
+                                                    <span>16/04/2025</span>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="d-flex align-items-center">
+                                                    <i class="fas fa-clock text-primary me-2"></i>
+                                                    <span>10:00 hs</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <h6>Motivo</h6>
+                                            <p>Consulta por dolor de cabeza y fatiga. Revisión general.</p>
+                                        </div>
+                                    </div>
+                                    <div class="card-footer d-flex justify-content-end">
+                                        <button class="btn btn-outline-danger me-2">
+                                            <i class="fas fa-times"></i> Cancelar
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+                                <div class="card">
+                                    <div class="card-header d-flex justify-content-between align-items-center">
+                                        <h5 class="mb-0">Turno #1002</h5>
+                                        <span class="badge bg-warning text-dark">Pendiente</span>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="d-flex mb-3">
+                                            <img src="https://cdn.pixabay.com/photo/2017/01/31/22/32/doctor-2027768_1280.png"
+                                                alt="Doctor" class="rounded-circle me-3"
+                                                style="width: 50px; height: 50px; object-fit: cover;">
+                                            <div>
+                                                <h6>Dr. Javier Martínez</h6>
+                                                <p class="text-muted mb-0">Cardiología</p>
+                                            </div>
+                                        </div>
+                                        <div class="row mb-3">
+                                            <div class="col-6">
+                                                <div class="d-flex align-items-center">
+                                                    <i class="fas fa-calendar text-primary me-2"></i>
+                                                    <span>18/04/2025</span>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="d-flex align-items-center">
+                                                    <i class="fas fa-clock text-primary me-2"></i>
+                                                    <span>15:30 hs</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <h6>Motivo</h6>
+                                            <p>Control anual de presión arterial y electrocardiograma.</p>
+                                        </div>
+                                    </div>
+                                    <div class="card-footer d-flex justify-content-end">
+                                        <button class="btn btn-outline-danger me-2">
+                                            <i class="fas fa-times"></i> Cancelar
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Confirmed Appointments -->
+                    <div class="tab-pane fade" id="confirmed" role="tabpanel">
+                        <div class="row" id="confirmed-appointments-container">
+                            <div class="col-md-6 mb-4">
+                                <div class="card">
+                                    <div class="card-header d-flex justify-content-between align-items-center">
+                                        <h5 class="mb-0">Turno #1000</h5>
+                                        <span class="badge bg-success">Confirmado</span>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="d-flex mb-3">
+                                            <img src="https://cdn.pixabay.com/photo/2016/11/18/17/20/man-1835915_1280.jpg"
+                                                alt="Doctor" class="rounded-circle me-3"
+                                                style="width: 50px; height: 50px; object-fit: cover;">
+                                            <div>
+                                                <h6>Dr. Carlos Gómez</h6>
+                                                <p class="text-muted mb-0">Pediatría</p>
+                                            </div>
+                                        </div>
+                                        <div class="row mb-3">
+                                            <div class="col-6">
+                                                <div class="d-flex align-items-center">
+                                                    <i class="fas fa-calendar text-primary me-2"></i>
+                                                    <span>10/04/2025</span>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="d-flex align-items-center">
+                                                    <i class="fas fa-clock text-primary me-2"></i>
+                                                    <span>09:00 hs</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <h6>Motivo</h6>
+                                            <p>Control de rutina y actualización de vacunas.</p>
+                                        </div>
+                                        <div class="alert alert-info">
+                                            <i class="fas fa-info-circle me-2"></i> Por favor, traiga el carnet de
+                                            vacunación.
+                                        </div>
+                                    </div>
+                                    <div class="card-footer d-flex justify-content-end">
+                                        <button class="btn btn-outline-danger">
+                                            <i class="fas fa-times"></i> Cancelar
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Canceled Appointments -->
+                    <div class="tab-pane fade" id="canceled" role="tabpanel">
+                        <div class="row" id="canceled-appointments-container">
+                            <div class="col-12">
+                                <div class="alert alert-info text-center">
+                                    <i class="fas fa-info-circle me-2"></i> No hay turnos cancelados.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notifications Page -->
+        <div id="notifications-page">
+            <div class="container py-5">
+                <h2 class="section-title mb-4">Notificaciones</h2>
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <button class="btn btn-sm btn-outline-primary me-2">
+                            <i class="fas fa-check-double me-1"></i> Marcar todas como leídas
+                        </button>
+                        <button class="btn btn-sm btn-outline-danger">
+                            <i class="fas fa-trash me-1"></i> Eliminar todo
+                        </button>
+                    </div>
+                    <div>
+                        <button class="btn btn-sm btn-outline-secondary" id="refresh-notifications">
+                            <i class="fas fa-sync-alt me-1"></i> Actualizar
+                        </button>
+                    </div>
+                </div>
+
+                <div id="notifications-container">
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h6 class="mb-0 text-primary">
+                                    <i class="fas fa-check-circle me-2"></i> Confirmación de Turno
+                                </h6>
+                                <small class="text-muted">Hace 2 horas</small>
+                            </div>
+                            <p class="mb-2">Su turno con el Dr. Carlos Gómez para el día 10/04/2025 a las 09:00 hs ha
+                                sido confirmado.</p>
+                            <div class="d-flex justify-content-end">
+                                <button class="btn btn-sm btn-outline-primary me-2">
+                                    <i class="fas fa-eye me-1"></i> Marcar como leída
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger">
+                                    <i class="fas fa-trash me-1"></i> Eliminar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3 bg-light">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h6 class="mb-0 text-secondary">
+                                    <i class="fas fa-info-circle me-2"></i> Información del Turno
+                                </h6>
+                                <small class="text-muted">Hace 1 día</small>
+                            </div>
+                            <p class="mb-2">Recuerde traer su carnet de vacunación para la consulta del día 10/04/2025.
+                            </p>
+                            <div class="d-flex justify-content-end">
+                                <button class="btn btn-sm btn-outline-primary me-2" disabled>
+                                    <i class="fas fa-check me-1"></i> Leída
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger">
+                                    <i class="fas fa-trash me-1"></i> Eliminar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h6 class="mb-0 text-warning">
+                                    <i class="fas fa-clock me-2"></i> Turno Pendiente
+                                </h6>
+                                <small class="text-muted">Hace 2 días</small>
+                            </div>
+                            <p class="mb-2">Su solicitud de turno con la Dra. María Rodríguez para el día 16/04/2025 a
+                                las 10:00 hs ha sido recibida y está pendiente de confirmación.</p>
+                            <div class="d-flex justify-content-end">
+                                <button class="btn btn-sm btn-outline-primary me-2">
+                                    <i class="fas fa-eye me-1"></i> Marcar como leída
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger">
+                                    <i class="fas fa-trash me-1"></i> Eliminar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3 bg-light">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h6 class="mb-0 text-success">
+                                    <i class="fas fa-user-plus me-2"></i> Bienvenido a Salud Total
+                                </h6>
+                                <small class="text-muted">Hace 5 días</small>
+                            </div>
+                            <p class="mb-2">Gracias por registrarse en Salud Total. Ahora puede solicitar turnos con
+                                nuestros profesionales y gestionar sus consultas médicas.</p>
+                            <div class="d-flex justify-content-end">
+                                <button class="btn btn-sm btn-outline-primary me-2" disabled>
+                                    <i class="fas fa-check me-1"></i> Leída
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger">
+                                    <i class="fas fa-trash me-1"></i> Eliminar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5 class="text-white mb-3">Salud Total</h5>
+                    <p class="text-light">Brindamos atención médica de calidad para toda la familia desde 1995.</p>
+                    <div class="social-links">
+                        <a href="javascript:void(0)" class="text-light me-2"><i class="fab fa-facebook-f"></i></a>
+                        <a href="javascript:void(0)" class="text-light me-2"><i class="fab fa-twitter"></i></a>
+                        <a href="javascript:void(0)" class="text-light me-2"><i class="fab fa-instagram"></i></a>
+                        <a href="javascript:void(0)" class="text-light"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5 class="text-white mb-3">Contacto</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <i class="fas fa-map-marker-alt me-2 text-light"></i>
+                            <span class="text-light">Av. Libertador 1234, Buenos Aires</span>
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-phone-alt me-2 text-light"></i>
+                            <span class="text-light">+54 11 4567-8900</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope me-2 text-light"></i>
+                            <span class="text-light">info@saludtotal.com</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="text-white mb-3">Horarios</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <span class="text-light">Lunes a Viernes: 8:00 - 20:00</span>
+                        </li>
+                        <li class="mb-2">
+                            <span class="text-light">Sábados: 8:00 - 14:00</span>
+                        </li>
+                        <li>
+                            <span class="text-light">Domingos: Cerrado</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="mt-4 mb-4 bg-light">
+            <div class="text-center text-light">
+                <p>© 2025 Salud Total. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Appointment Confirmation Modal -->
+    <div class="modal fade" id="appointmentConfirmationModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title">Turno Solicitado</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <div class="mb-4">
+                        <i class="fas fa-check-circle text-success fa-4x"></i>
+                    </div>
+                    <h5>¡Su turno ha sido solicitado con éxito!</h5>
+                    <p class="mb-0">Su turno está pendiente de confirmación. Recibirá una notificación cuando sea
+                        aprobado.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-primary" id="view-appointments">Ver Mis Turnos</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="./js/scripts.js" type="text/javascript"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsrender@1.0.11/jsrender.min.js"></script>
+</body>
+
+</html>
